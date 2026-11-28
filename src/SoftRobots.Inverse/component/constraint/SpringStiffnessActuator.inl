@@ -252,7 +252,7 @@ void SpringStiffnessActuator<DataTypes>::storeResults(vector<double> &lambda, ve
     if (this->d_applyForce.getValue())
     {
         auto springs = sofa::helper::getWriteOnlyAccessor(l_forceField->d_springs);
-        const auto values = sofa::helper::getReadAccessor(this->d_lambda);
+        auto values = sofa::helper::getWriteAccessor(this->d_lambda);
 
         if (springs.size() < values.size())
         {
@@ -262,6 +262,8 @@ void SpringStiffnessActuator<DataTypes>::storeResults(vector<double> &lambda, ve
         for (std::size_t i = 0; i < std::min(springs.size(), lambda.size()); i++)
         {
             springs[i].ks = values[i] + static_cast<Real>(lambda[i]);
+            // the limits computed in updateLimit() are relative to the new stiffness
+            values[i] = springs[i].ks;
         }
 
         l_forceField->reinit();
