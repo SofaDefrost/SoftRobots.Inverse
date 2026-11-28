@@ -46,7 +46,7 @@ def createScene(root):
 
     root.addObject("VisualStyle", displayFlags="showBehavior showBehaviorModels showMappings")
 
-    root.addObject("FreeMotionAnimationLoop")
+    root.addObject("FreeMotionAnimationLoop", constraintsStateVariables="pos")
     root.addObject("QPInverseProblemSolver", name="inverse_solver")
     root.addObject(TargetController(root))
 
@@ -63,7 +63,7 @@ def createScene(root):
 
     root.addObject("RegularGridTopology", name="grid", min=(-0.5, -0.5, -0.5), max=(0.5, 0.5, n-0.5), n=(r+1, r+1, n*r+1))
     with root.addChild("Physics") as physics:
-        physics.addObject("StaticEquilibriumIntegrationScheme", name="static", maxNbIterationsNewton=1, maxNbIterationsLineSearch=1)
+        physics.addObject("StaticEquilibriumIntegrationScheme", name="static", maxNbIterationsNewton=1, maxNbIterationsLineSearch=0)
         # physics.addObject("EulerImplicitIntegrationScheme", name="solver")
         physics.addObject("MatrixLinearSystem", template="CompressedRowSparseMatrixMat3x3d", name="system", printLog="false")
         physics.addObject("SparseLDLSolver", template="CompressedRowSparseMatrixMat3x3d", name="linear_solver", printLog="false")
