@@ -43,6 +43,8 @@
 #include <SoftRobots.Inverse/component/solver/modules/QPInverseProblemImpl.h>
 #include <SoftRobots.Inverse/component/config.h>
 
+#include <sofa/core/objectmodel/lifecycle/RenamedData.h>
+
 using sofa::core::objectmodel::KeypressedEvent ;
 
 namespace softrobotsinverse::solver
@@ -140,16 +142,22 @@ public:
 
     sofa::Data<int>       d_maxIterations;
     sofa::Data<double>    d_tolerance;
+    sofa::Data<int>       d_maxWorkingSetRecalculations;
     sofa::Data<double>    d_responseFriction;
     sofa::Data<sofa::helper::OptionsGroup> d_qpSolver;
 
-    sofa::Data<double>    d_epsilon;
+    sofa::Data<double>    d_energyWeight;
+    SOFA_ATTRIBUTE_DEPRECATED("v26.06", "v27.06", "Use d_energyWeight instead.")
+    sofa::core::objectmodel::lifecycle::RenamedData<double>    d_epsilon;
+
     sofa::Data<bool>      d_actuatorsOnly;
     sofa::Data<bool>      d_allowSliding;
     sofa::Data<map <string, vector<SReal> > > d_graph;
     sofa::Data<double>    d_minContactForces;
     sofa::Data<double>    d_maxContactForces;
     sofa::Data<SReal >    d_objective;
+
+    sofa::Data<sofa::helper::OptionsGroup> d_mode;
 
 protected:
 

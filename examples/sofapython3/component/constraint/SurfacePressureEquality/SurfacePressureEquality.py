@@ -15,7 +15,7 @@ def createScene(rootNode):
     rootNode.findData('gravity').value = [0, 0, 0]
     rootNode.findData('dt').value = 0.02
     rootNode.addObject('FreeMotionAnimationLoop')
-    rootNode.addObject('QPInverseProblemSolver', printLog=0, epsilon=1e-1, maxIterations=1000, tolerance=1e-5)
+    rootNode.addObject('QPInverseProblemSolver', printLog=0, energyWeight=1e-1, maxIterations=1000, tolerance=1e-5)
 
     rootNode.addObject('BackgroundSetting', color=[1, 1, 1, 1])
     rootNode.addObject('LightManager')
@@ -30,7 +30,7 @@ def createScene(rootNode):
     # Mechanical Model                       #
     ##########################################
     model = rootNode.addChild('model')
-    model.addObject('EulerImplicitSolver')
+    model.addObject('EulerImplicitIntegrationScheme')
     model.addObject('SparseLDLSolver', template="CompressedRowSparseMatrixd")
     model.addObject('MeshVTKLoader', name='loader', filename=VolumetricMeshPath, scale3d=[1, 1, 1])
     model.addObject('MeshTopology', src='@loader', name='container')
@@ -51,7 +51,7 @@ def createScene(rootNode):
     accordeonCavity.addObject('MechanicalObject', src="@topology")
     # Here you can set the desired volume to reach
     accordeonCavity.addObject('SurfacePressureEquality', template='Vec3', triangles='@topology.triangles',
-                              eqVolumeGrowth=500)
+                              eqVolumeGrowth=5)
     accordeonCavity.addObject('BarycentricMapping')
 
     ##########################################
