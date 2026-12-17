@@ -45,6 +45,7 @@ class Effector : virtual public softrobots::behavior::SoftRobotsConstraint<DataT
 public:
     SOFA_CLASS(SOFA_TEMPLATE(Effector,DataTypes), softrobots::behavior::SoftRobotsConstraint<DataTypes>);
     typedef typename DataTypes::Coord Coord;
+    typedef typename DataTypes::Deriv Deriv;
     typedef typename DataTypes::Real Real;
 
     Effector(sofa::core::behavior::MechanicalState<DataTypes> *mm = nullptr);

@@ -76,13 +76,13 @@ typename DataTypes::Coord Effector<DataTypes>:: getTarget(const Coord& target, c
 {
     Coord newTarget = target;
 
-    auto direction = DataTypes::coordDifference(target, current);
+    Deriv direction = DataTypes::coordDifference(target, current);
     Real displacement = direction.norm();
     Real stepMaxDisplacement = d_maxSpeed.getValue() * this->getContext()->getDt();
 
     if (d_maxSpeed.isSet() && displacement > stepMaxDisplacement)
     {
-        for(sofa::Size i=0; i<DataTypes::Coord::total_size; i++)
+        for(sofa::Size i=0; i<DataTypes::Coord::spatial_dimensions; i++)
         {
             newTarget[i] = current[i] + direction[i] / displacement * stepMaxDisplacement;
             newTarget[i] = getTarget(newTarget[i], current[i]);
@@ -90,7 +90,7 @@ typename DataTypes::Coord Effector<DataTypes>:: getTarget(const Coord& target, c
     }
     else
     {
-        for(sofa::Size i=0; i<DataTypes::Coord::total_size; i++)
+        for(sofa::Size i=0; i<DataTypes::Coord::spatial_dimensions; i++)
         {
             newTarget[i] = getTarget(target[i], current[i]);
         }
